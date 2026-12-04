@@ -1,5 +1,26 @@
 # Database Schema Changelog
 
+## 2026-12-04 – payment_intents
+
+**Migration:** `migrations/0002_payment_intents.sql`
+
+### Added
+- Table `payment_intents` for signed payment links (bot → site) and idempotent gateway callbacks.
+- Columns: id, phone, plan_code, amount, currency, source, status, gateway, authority, gateway_ref, nonce, expires_at, meta_json, created_at, updated_at, paid_at
+- Indexes: phone, status, created_at
+- Unique indexes: authority (partial), nonce
+
+### Purpose
+- Support 2-minute signed payment links from Telegram bot
+- Prevent double activation of plans (idempotent callback handling)
+- Server-side price verification only
+
+### Notes
+- Fully idempotent (safe to re-run)
+- Related docs: `docs/PAYMENT_INTENT_AND_SIGNED_LINK_v1.md`, `docs/SHARED_PAYMENT_FLOW_v1.md`
+
+---
+
 ## v2 – 2026-11-13
 
 ### Changes from v1
