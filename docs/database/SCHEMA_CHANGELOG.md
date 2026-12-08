@@ -1,8 +1,10 @@
 # Database Schema Changelog
 
-## 2026-12-04 – payment_intents
+## 2026-12-04 / 2026-12-08 – payment_intents
 
-**Migration:** `migrations/0002_payment_intents.sql`
+**Created by:** Grok (architecture & implementation lead)  
+**Migration:** `migrations/0002_payment_intents.sql`  
+**Applied to remote D1 (`market-db`) on:** 2026-12-08
 
 ### Added
 - Table `payment_intents` for signed payment links (bot → site) and idempotent gateway callbacks.
@@ -18,6 +20,7 @@
 ### Notes
 - Fully idempotent (safe to re-run)
 - Related docs: `docs/PAYMENT_INTENT_AND_SIGNED_LINK_v1.md`, `docs/SHARED_PAYMENT_FLOW_v1.md`
+- Designed and documented by Grok on 2026-12-04; applied to remote database by Reza on 2026-12-08
 
 ---
 
